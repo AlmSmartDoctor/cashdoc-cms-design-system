@@ -51,6 +51,9 @@ export default defineConfig({
       name: "CashdocCmsDesignSystem",
       formats: UMD_BUILD ? ["umd"] : ["es"],
       fileName: (format) => `index.${format}.js`,
+      /* Vite 6부터 라이브러리 CSS 파일 이름 기본값이 패키지 이름으로 바뀌었습니다.
+         exports의 `./dist/style.css`를 유지하려고 이름을 고정합니다. */
+      cssFileName: "style",
     },
     rollupOptions: {
       /* dependencies 도 external 로 둡니다. preserveModules 는 번들에 흡수하지 않은
