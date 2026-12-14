@@ -110,7 +110,7 @@
     "eslint-plugin-storybook": "10.6.10",
     "globals": "^17.9.0",
     "jiti": "^2.6.1",
-    "postcss-rem-to-pixel": "^4.1.2",
+    "postcss-rem-to-responsive-pixel": "^7.0.9",
     "prettier": "^3.7.1",
     "prettier-plugin-tailwindcss": "^0.7.2",
     "react": "^18.2.0",
@@ -133,8 +133,7 @@
     ],
     "overrides": {
       "@microsoft/api-extractor>lodash": "^4.18.0",
-      "@microsoft/api-extractor>minimatch": "~3.1.5",
-      "postcss-rem-to-pixel>postcss": "^8.5.23"
+      "@microsoft/api-extractor>minimatch": "~3.1.5"
     }
   }
 }

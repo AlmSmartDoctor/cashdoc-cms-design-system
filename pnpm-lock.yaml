@@ -7,7 +7,6 @@ settings:
 overrides:
   '@microsoft/api-extractor>lodash': ^4.18.0
   '@microsoft/api-extractor>minimatch': ~3.1.5
-  postcss-rem-to-pixel>postcss: ^8.5.23
 
 importers:
 
@@ -143,9 +142,9 @@ importers:
       jiti:
         specifier: ^2.6.1
         version: 2.6.1
-      postcss-rem-to-pixel:
-        specifier: ^4.1.2
-        version: 4.1.2
+      postcss-rem-to-responsive-pixel:
+        specifier: ^7.0.9
+        version: 7.0.9(postcss@8.5.35)
       prettier:
         specifier: ^3.7.1
         version: 3.7.4
@@ -295,6 +294,10 @@ packages:
   '@babel/types@7.28.5':
     resolution: {integrity: sha512-qQ5m48eI/MFLQ5PxQj4PFaprjyCTLI37ElWMmNs0K8Lk3dVeOdNpB3ks8jc7yM5CDmVC73eMVk/trk3fgmrUpA==}
     engines: {node: '>=6.9.0'}
+
+  '@csstools/css-tokenizer@4.0.2':
+    resolution: {integrity: sha512-OoKoR0f76dCY666JlcbhmVTs2drYj1GUXZTYTcbUgJjh9Nv41aFfZ21bPQTERm5+L5cBDo466NltB2lplS5GBw==}
+    engines: {node: '>=20.19.0'}
 
   '@date-fns/tz@1.4.1':
     resolution: {integrity: sha512-P5LUNhtbj6YfI3iJjw5EL9eUAG6OitD0W3fWQcpQjDRc/QIsL0tRNuO1PcDvPccWL1fSTXXdE1ds+l95DV/OFA==}
@@ -2707,6 +2710,9 @@ packages:
     resolution: {integrity: sha512-jwK2UV4cnPpbcG7+VRARKTZPUWowwXA8bzH5NP6ud0oeAxyYPuGZUAC7hMugpCdz4BeSZl2Dl9k66CHJ/46ZYQ==}
     engines: {node: '>=0.10.0'}
 
+  defu@6.1.7:
+    resolution: {integrity: sha512-7z22QmUWiQ/2d0KkdYmANbRUVABpZ9SNYyH5vx6PZ+nE5bcC0l7uFvEfHlyld/HcGBFTL536ClDt3DEcSlEJAQ==}
+
   delayed-stream@1.0.0:
     resolution: {integrity: sha512-ZySD7Nf91aLB0RxL4KGrKHBXl7Eds1DAmEdcoVawXnLD7SDhpNgtuII2aAkg7a7QS41jxPSZ17p4VdGnMHk3MQ==}
     engines: {node: '>=0.4.0'}
@@ -4085,13 +4091,27 @@ packages:
     resolution: {integrity: sha512-/+5VFTchJDoVj3bhoqi6UeymcD00DAwb1nJwamzPvHEszJ4FpF6SNNbUbOS8yI56qHzdV8eK0qEfOSiodkTdxg==}
     engines: {node: '>= 0.4'}
 
+  postcss-plugin-shared@1.2.0:
+    resolution: {integrity: sha512-59tBkBp4NPvsEdj0KigDh6jrin7Zu5pUIkn+qrnuGRlFX1NINjSTeNgrpCTgvdUv6KuDvLFsrexXB7rNu9W09Q==}
+    peerDependencies:
+      postcss: ^8
+
   postcss-prefix-selector@2.1.1:
     resolution: {integrity: sha512-ZBgf427Et6+XnrnJ9VXtJEKCjJwTvn2wn/qMg+wvvlRhIeFIAxdbrlZZ0CSsWYMJfcyPLBh8ogj5O1kb/Mcx3g==}
     peerDependencies:
       postcss: ^8.0.0
 
-  postcss-rem-to-pixel@4.1.2:
-    resolution: {integrity: sha512-EaA1Ak5SxmT31KA1clM4jRcEXQQ7oceXM2WF59fJw/mhspn1fhm202ZIfto5qFCX4QVuk/WVvATfkWaIlMomSw==}
+  postcss-rem-to-responsive-pixel@7.0.9:
+    resolution: {integrity: sha512-eGfXUsp9Nv3EK9jyHStoKjaRgwJmOgtVz+j8YGxxqwCw1RiBJzLpCvHddn/ARBLlDLrP7UA+ldyPmV/txUN0og==}
+    engines: {node: '>=16.6.0'}
+    peerDependencies:
+      postcss: ^8
+
+  postcss-rule-unit-converter@0.3.0:
+    resolution: {integrity: sha512-ssgcaJ2d2Foc53lHJC1M6N0LLSLv+T52LVkCJfYajgygGLPm6I3snLYpJgL1cAF+jSB4fM+GihNL8vMle6wN9w==}
+    engines: {node: '>=20.19.0'}
+    peerDependencies:
+      postcss: ^8
 
   postcss@8.5.35:
     resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
@@ -5275,6 +5295,8 @@ snapshots:
     dependencies:
       '@babel/helper-string-parser': 7.27.1
       '@babel/helper-validator-identifier': 7.28.5
+
+  '@csstools/css-tokenizer@4.0.2': {}
 
   '@date-fns/tz@1.4.1': {}
 
@@ -7611,6 +7633,8 @@ snapshots:
       is-descriptor: 1.0.3
       isobject: 3.0.1
 
+  defu@6.1.7: {}
+
   delayed-stream@1.0.0: {}
 
   dequal@2.0.3: {}
@@ -9113,14 +9137,26 @@ snapshots:
 
   possible-typed-array-names@1.1.0: {}
 
+  postcss-plugin-shared@1.2.0(postcss@8.5.35):
+    dependencies:
+      defu: 6.1.7
+      postcss: 8.5.35
+
   postcss-prefix-selector@2.1.1(postcss@8.5.35):
     dependencies:
       postcss: 8.5.35
 
-  postcss-rem-to-pixel@4.1.2:
+  postcss-rem-to-responsive-pixel@7.0.9(postcss@8.5.35):
     dependencies:
-      object-assign: 4.1.1
       postcss: 8.5.35
+      postcss-plugin-shared: 1.2.0(postcss@8.5.35)
+      postcss-rule-unit-converter: 0.3.0(postcss@8.5.35)
+
+  postcss-rule-unit-converter@0.3.0(postcss@8.5.35):
+    dependencies:
+      '@csstools/css-tokenizer': 4.0.2
+      postcss: 8.5.35
+      postcss-plugin-shared: 1.2.0(postcss@8.5.35)
 
   postcss@8.5.35:
     dependencies:
