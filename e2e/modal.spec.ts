@@ -40,7 +40,21 @@ test.describe("Modal 컴포넌트", () => {
     await page.goto(SHOWCASE);
 
     await page.getByRole("button", { name: "기본 모달" }).click();
-    await expect(page.getByRole("dialog")).toBeVisible();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+
+    // Radix DismissableLayer는 레이어를 등록한 뒤 한 번 더 렌더해야
+    // Escape를 받습니다. 보이자마자 누르면 그 사이에 들어가 무시됩니다.
+    // 다시 렌더하면 붙는 인라인 pointer-events와 열림 애니메이션 종료를
+    // 기다린 뒤에 누릅니다.
+    await expect(dialog).toHaveAttribute("style", /pointer-events:\s*auto/);
+    await expect
+      .poll(() =>
+        dialog.evaluate((el) =>
+          el.getAnimations().every((a) => a.playState === "finished"),
+        ),
+      )
+      .toBe(true);
 
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).not.toBeVisible();
